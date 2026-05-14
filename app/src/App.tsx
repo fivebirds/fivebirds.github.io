@@ -93,7 +93,7 @@ function FadeSection({ children, className = '', delay = 0 }: { children: React.
 }
 
 // ─── Bird SVG shapes ───────────────────────────────────────────────────────
-function IbisSvg({ className = '' }: { className?: string }) {
+function BirdSvg({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 120" className={className} aria-label="Ibis sacred bird" fill="currentColor">
       {/* Long curved ibis neck and beak */}
@@ -155,11 +155,11 @@ export default function App() {
             </div>
             {/* Ibis — center, largest */}
             <div className="ibis-glow" style={{ width: 120, height: 120, color: 'var(--gold)' }}>
-              <IbisSvg className="w-full h-full" />
+              <BirdSvg className="w-full h-full" />
             </div>
-            {/* Shadow birds right */}
-            <div className="shadow-bird" style={{ width: 82, height: 82, marginBottom: 4 }}>
-              <ShadowBirdSvg className="w-full h-full" />
+            {/* Huma — right of Ibis */}
+            <div className="ibis-glow" style={{ width: 82, height: 82, marginBottom: 4, color: 'var(--gold)' }}>
+              <BirdSvg className="w-full h-full" />
             </div>
             <div className="shadow-bird" style={{ width: 70, height: 70, marginBottom: 8 }}>
               <ShadowBirdSvg className="w-full h-full" />
@@ -206,6 +206,26 @@ export default function App() {
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 0 30px var(--gold-44)' }}
             >
               Explore Ibis →
+            </a>
+            <a
+              href="https://huma.fivebirds.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-8 py-3 rounded transition-all duration-300"
+              style={{
+                fontFamily: 'Cinzel',
+                fontSize: 15,
+                background: 'transparent',
+                color: 'var(--cyan)',
+                fontWeight: 600,
+                letterSpacing: '0.05em',
+                border: '1px solid var(--cyan-44)',
+                boxShadow: '0 0 20px var(--cyan-22)',
+              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--cyan)'; (e.currentTarget as HTMLElement).style.background = '#00C8FF11' }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--cyan-44)'; (e.currentTarget as HTMLElement).style.background = 'transparent' }}
+            >
+              Explore Huma →
             </a>
             <a
               href="https://github.com/fivebirds"
@@ -290,7 +310,7 @@ export default function App() {
                 }}
               >
                 <div className="ibis-glow mb-4" style={{ width: 72, height: 72, color: 'var(--gold)' }}>
-                  <IbisSvg className="w-full h-full" />
+                  <BirdSvg className="w-full h-full" />
                 </div>
                 <span className="text-xs px-3 py-1 rounded-full mb-3" style={{ fontFamily: 'IBM Plex Mono', background: 'var(--green-15)', color: 'var(--green)', border: '1px solid var(--green-44)' }}>
                   ● ACTIVE
@@ -311,8 +331,40 @@ export default function App() {
               </div>
             </FadeSection>
 
-            {/* SHADOW BIRDS 2-5 */}
-            {[2, 3, 4, 5].map((n, i) => (
+            {/* HUMA CARD — active */}
+            <FadeSection delay={0}>
+              <div
+                className="rounded-xl flex-shrink-0 flex flex-col items-center p-6 transition-all duration-300"
+                style={{
+                  width: 200,
+                  background: 'var(--surface)',
+                  border: '1px solid var(--gold-55)',
+                  boxShadow: '0 0 40px var(--gold-18)',
+                }}
+              >
+                <div className="ibis-glow mb-4" style={{ width: 72, height: 72, color: 'var(--gold)' }}>
+                  <BirdSvg className="w-full h-full" />
+                </div>
+                <span className="text-xs px-3 py-1 rounded-full mb-3" style={{ fontFamily: 'IBM Plex Mono', background: 'var(--green-15)', color: 'var(--green)', border: '1px solid var(--green-44)' }}>
+                  ● ACTIVE
+                </span>
+                <div className="font-bold tracking-widest mb-3" style={{ fontFamily: 'Cinzel', fontSize: 16, color: 'var(--white)' }}>HUMA</div>
+                <div className="text-center mb-4" style={{ fontFamily: 'Crimson Pro', fontSize: 13, color: 'var(--text-muted)', fontStyle: 'italic', lineHeight: 1.5 }}>Home for Projects in perpetual flight.</div>
+                <a
+                  href="https://huma.fivebirds.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm transition-colors duration-200"
+                  style={{ fontFamily: 'Cinzel', color: 'var(--gold)', fontSize: 13 }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'var(--white)' }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'var(--gold)' }}
+                >
+                  huma.fivebirds.org →
+                </a>
+              </div>
+            </FadeSection>
+            {/* SHADOW BIRDS 3-5 */}
+            {[3, 4, 5].map((n, i) => (
               <FadeSection key={n} delay={(i + 1) * 100}>
                 <div
                   className="shadow-bird rounded-xl flex-shrink-0 flex flex-col items-center p-6"
@@ -339,7 +391,7 @@ export default function App() {
 
           <FadeSection delay={500}>
             <p className="text-center mt-14 max-w-lg mx-auto" style={{ fontFamily: 'Crimson Pro', fontSize: 18, color: 'var(--text-muted)', fontStyle: 'italic', lineHeight: 1.8 }}>
-              "Four birds are watching.<br />
+              "Three birds are watching.<br />
               Waiting for the right frontier.<br />
               They will fly when the moment is right."
             </p>
@@ -478,7 +530,7 @@ export default function App() {
               {
                 icon: '◯',
                 title: 'EXPLORE THE FLOCK',
-                body: 'One bird is awake. Four are watching. See what\'s alive at ibis.fivebirds.org',
+                body: 'Two birds are awake. Three are watching. See what\'s alive at ibis.fivebirds.org and huma.fivebirds.org',
                 color: 'var(--green)',
                 delay: 0,
               },
@@ -541,8 +593,8 @@ export default function App() {
           <div className="flex items-end justify-center gap-4 mb-8" style={{ height: 64 }}>
             <div className="shadow-bird" style={{ width: 28, height: 28, color: 'var(--border-dim)', marginBottom: 3 }}><ShadowBirdSvg className="w-full h-full" /></div>
             <div className="shadow-bird" style={{ width: 34, height: 34, color: 'var(--border-dim)', marginBottom: 1 }}><ShadowBirdSvg className="w-full h-full" /></div>
-            <div className="ibis-glow" style={{ width: 48, height: 48, color: 'var(--gold)' }}><IbisSvg className="w-full h-full" /></div>
-            <div className="shadow-bird" style={{ width: 34, height: 34, color: 'var(--border-dim)', marginBottom: 1 }}><ShadowBirdSvg className="w-full h-full" /></div>
+            <div className="ibis-glow" style={{ width: 48, height: 48, color: 'var(--gold)' }}><BirdSvg className="w-full h-full" /></div>
+            <div className="ibis-glow" style={{ width: 34, height: 34, color: 'var(--gold)', marginBottom: 1 }}><BirdSvg className="w-full h-full" /></div>
             <div className="shadow-bird" style={{ width: 28, height: 28, color: 'var(--border-dim)', marginBottom: 3 }}><ShadowBirdSvg className="w-full h-full" /></div>
           </div>
 
@@ -553,6 +605,7 @@ export default function App() {
             {[
               { label: 'GitHub', href: 'https://github.com/fivebirds' },
               { label: 'Ibis', href: 'https://ibis.fivebirds.org' },
+              { label: 'Huma', href: 'https://huma.fivebirds.org' },
             ].map(({ label, href }) => (
               <a
                 key={label}

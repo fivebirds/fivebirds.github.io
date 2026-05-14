@@ -56,6 +56,12 @@ body::after {
 }
 .ibis-glow { animation: goldenPulse 3s ease-in-out infinite; }
 
+/* Huma cyan pulse */
+@keyframes cyanPulse {
+  0%, 100% { filter: drop-shadow(0 0 10px var(--cyan)) drop-shadow(0 0 28px var(--cyan-44)); }
+  50%       { filter: drop-shadow(0 0 22px var(--white)) drop-shadow(0 0 55px var(--cyan-44)); }
+}
+
 /* Shadow bird shimmer on hover */
 .shadow-bird {
   opacity: 0.22;
