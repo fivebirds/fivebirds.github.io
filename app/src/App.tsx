@@ -259,8 +259,8 @@ export default function App() {
             </h2>
           </FadeSection>
           {[
-            "We believe AI shaped by human goodness is fundamentally different from AI optimized for goals.",
-            "Bad AI is engineered. Good AI is grown — from relationships, from culture, from the accumulated wisdom of human civilization.",
+            "We believe the most critical problems in AI cannot be solved by any single company, team, or country. The breakthrough belongs to everyone.",
+            "Five birds. Five AI frontiers. Each project tackles a different unsolved challenge — advancing the industry in ways no single organization ever could.",
             "We are building five independent open source projects. Each one a breakthrough. Each one a sacred bird. Each one belonging to everyone.",
             "No corporation owns this. No single server hosts this. No human holds the key. The flock cannot be killed.",
           ].map((para, i) => (
@@ -332,7 +332,7 @@ export default function App() {
             </FadeSection>
 
             {/* HUMA CARD — active */}
-            <FadeSection delay={0}>
+            <FadeSection delay={100}>
               <div
                 className="rounded-xl flex-shrink-0 flex flex-col items-center p-6 transition-all duration-300"
                 style={{
@@ -349,7 +349,7 @@ export default function App() {
                   ● ACTIVE
                 </span>
                 <div className="font-bold tracking-widest mb-3" style={{ fontFamily: 'Cinzel', fontSize: 16, color: 'var(--white)' }}>HUMA</div>
-                <div className="text-center mb-4" style={{ fontFamily: 'Crimson Pro', fontSize: 13, color: 'var(--text-muted)', fontStyle: 'italic', lineHeight: 1.5 }}>Home for Projects in perpetual flight.</div>
+                <div className="text-center mb-4" style={{ fontFamily: 'Crimson Pro', fontSize: 13, color: 'var(--text-muted)', fontStyle: 'italic', lineHeight: 1.5 }}>A home for projects in perpetual flight.</div>
                 <a
                   href="https://huma.fivebirds.org"
                   target="_blank"
@@ -413,11 +413,11 @@ export default function App() {
               <div className="rounded-xl p-7 h-full" style={{ background: 'var(--surface)', border: '1px solid var(--gold-33)' }}>
                 <div className="mb-5" style={{ fontFamily: 'Cinzel', fontSize: 14, color: 'var(--gold)', letterSpacing: '0.2em' }}>FIVE BIRDS AI</div>
                 {[
-                  'Grown from human relationships',
-                  'Values are the architecture',
+                  'Five frontiers. Five AI breakthroughs.',
+                  'Each project tackles a distinct unsolved problem',
                   'Decentralized — unkillable',
-                  'Truth rooted in human memory',
-                  'Gets stronger when shared',
+                  'Built for the industry, not shareholders',
+                  'Gets stronger with every contributor',
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3 mb-3">
                     <span style={{ color: 'var(--green)', fontSize: 16, marginTop: 2, flexShrink: 0 }}>✓</span>
@@ -448,7 +448,7 @@ export default function App() {
           <FadeSection delay={200}>
             <p className="text-center max-w-2xl mx-auto" style={{ fontFamily: 'Crimson Pro', fontSize: 19, color: 'var(--white)', lineHeight: 1.8, fontStyle: 'italic' }}>
               "Like the Svalbard Seed Vault preserves life against extinction —
-              Five Birds preserves human values against AI corruption.
+              Five Birds preserves open AI advancement against capture.
               Fork it. Mirror it. Keep it alive."
             </p>
           </FadeSection>
@@ -530,7 +530,7 @@ export default function App() {
               {
                 icon: '◯',
                 title: 'EXPLORE THE FLOCK',
-                body: 'Two birds are awake. Three are watching. See what\'s alive at ibis.fivebirds.org and huma.fivebirds.org',
+                body: 'Two birds are awake. Three are watching. Each one advancing a different frontier of AI.',
                 color: 'var(--green)',
                 delay: 0,
               },
@@ -562,13 +562,11 @@ export default function App() {
           <FadeSection delay={300}>
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="https://ibis.fivebirds.org"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#flock"
                 className="inline-block px-7 py-3 rounded transition-all duration-300"
                 style={{ fontFamily: 'Cinzel', fontSize: 14, background: 'linear-gradient(135deg, var(--gold), var(--white))', color: 'var(--bg)', fontWeight: 600, letterSpacing: '0.05em' }}
               >
-                Explore Ibis →
+                Explore the Flock →
               </a>
               <a
                 href="https://github.com/fivebirds"
