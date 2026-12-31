@@ -10,7 +10,7 @@ const hasNotes = (await getNotes()).length > 0;
 
 <Report
   title="Contribute"
-  description="How to reproduce a result, review a note, send code or propose a study at Five Birds."
+  description="How to reproduce a result, review a note, send code, propose a study or co-author research with Five Birds."
 >
   <h1>Contribute</h1>
   <p>
@@ -50,5 +50,27 @@ const hasNotes = (await getNotes()).length > 0;
     </p>
     <blockquote><p>If this works, ___ will be able to ___.</p></blockquote>
     <p>We run one main study at a time, so even a good proposal may have to wait.</p>
+  </Section>
+
+  <Section n={5} title="Publish your research">
+    <p>
+      We don’t publish finished outside research as it stands. If your work fits one of our
+      <a href="/#research-areas">research areas</a>, there are two ways to bring it here:
+    </p>
+    <ul>
+      <li>
+        <strong>Co-author with us.</strong> <a href={`${repo}/issues/new`}>Open an issue</a> that says
+        what you found and links what you have. If we take it on, we write it up together in a pull
+        request, and your name goes on it as an author.
+      </li>
+      <li>
+        <strong>Propose it.</strong> If the work is still a question, <a href="#propose-a-study"
+          >propose a study</a>.
+      </li>
+    </ul>
+    <p>
+      Either way, the published version links its code and data and names the AI tools used. The text
+      is released under CC BY 4.0.
+    </p>
   </Section>
 </Report>
