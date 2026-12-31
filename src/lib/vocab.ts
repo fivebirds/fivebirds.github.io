@@ -1,9 +1,9 @@
 /** Fixed vocabularies. The content schema and the pages both read from here. */
 
 export const areas = [
-  { name: 'Reliable AI', topics: 'hallucinations, failed agents, safe recovery' },
-  { name: 'Efficient AI', topics: 'wasted GPU time, cheaper model serving' },
-  { name: 'Accessible AI', topics: 'small offline models, Indian languages, weak networks' },
+  { name: 'Reliable AI', about: 'Why models hallucinate, how agents fail, and how they can recover safely.' },
+  { name: 'Efficient AI', about: 'Where GPU time is wasted, and how to serve models for less.' },
+  { name: 'Accessible AI', about: 'Small models that run offline, in Indian languages, on weak networks.' },
 ] as const;
 
 export const areaNames = ['Reliable AI', 'Efficient AI', 'Accessible AI'] as const;

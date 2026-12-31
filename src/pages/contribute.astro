@@ -10,47 +10,45 @@ const hasNotes = (await getNotes()).length > 0;
 
 <Report
   title="Contribute"
-  description="Four ways to contribute to Five Birds: reproduce a result, review a note, send code or propose a study."
+  description="How to reproduce a result, review a note, send code or propose a study at Five Birds."
 >
   <h1>Contribute</h1>
   <p>
-    Anyone can take part. The work happens in the open at
-    <a href={github}>github.com/fivebirds</a>, and you need a free GitHub account to join in.
+    Our work is on GitHub at <a href={github}>github.com/fivebirds</a>. You will need an account
+    there to open an issue or a pull request.
   </p>
 
   <Section n={1} title="Reproduce a result">
     <p>
-      Run a published study again with its code and data, then
-      <a href={newIssue('report-a-reproduction.yml')}>report what you found</a>. A result that does
-      not match is as useful as one that does.
+      Take a published study, run its code on its data and
+      <a href={newIssue('report-a-reproduction.yml')}>tell us what you got</a>. If your numbers
+      differ from ours, we want to know.
     </p>
     {!hasResults && <p class="empty">No results published yet.</p>}
   </Section>
 
   <Section n={2} title="Review a note">
     <p>
-      Read a <a href="/notes/">note</a> and check its reasoning, numbers and sources. If something is
-      wrong or unclear, <a href={`${repo}/issues`}>open an issue</a> or send a correction as a pull
-      request.
+      Check the reasoning, the numbers and the sources. If something looks wrong,
+      <a href={`${repo}/issues`}>open an issue</a> that quotes the passage, or send the correction as
+      a pull request.
     </p>
     {!hasNotes && <p class="empty">No notes published yet.</p>}
   </Section>
 
   <Section n={3} title="Send code">
     <p>
-      Open a pull request on the repository you want to change. For anything larger than a small fix,
-      open an issue first so the approach can be agreed. Code is accepted under Apache 2.0.
+      Small fixes can go straight to a pull request. For anything bigger, open an issue first so we
+      can talk it through before you spend time on it. Code is accepted under Apache 2.0.
     </p>
   </Section>
 
   <Section n={4} title="Propose a study">
     <p>
-      <a href={newIssue('propose-a-study.yml')}>Send a proposal</a> with one clear question, and
-      complete this sentence:
+      <a href={newIssue('propose-a-study.yml')}>Send us one question</a> you think we should study,
+      and finish this sentence:
     </p>
     <blockquote><p>If this works, ___ will be able to ___.</p></blockquote>
-    <p>
-      The lab runs one main study at a time, so a good proposal may wait before it starts.
-    </p>
+    <p>We run one main study at a time, so even a good proposal may have to wait.</p>
   </Section>
 </Report>

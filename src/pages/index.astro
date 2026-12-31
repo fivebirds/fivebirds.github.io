@@ -26,22 +26,22 @@ const notes = (await getNotes()).slice(0, 5);
 
   <figure>
     <FiveBirds />
-    <figcaption>Figure 1. Five birds.</figcaption>
+    <figcaption>Figure 1. Five birds: three on the wire, one landing, one in flight.</figcaption>
   </figure>
 
   <Section n={1} title="Research areas">
     <dl>
-      {areas.map(({ name, topics }) => (
+      {areas.map(({ name, about }) => (
         <Fragment>
           <dt>{name}</dt>
-          <dd>{topics.charAt(0).toUpperCase() + topics.slice(1)}.</dd>
+          <dd>{about}</dd>
         </Fragment>
       ))}
     </dl>
   </Section>
 
   <Section n={2} title="Studies">
-    <StudyTable studies={studies} caption="Table 1. All studies and their status." />
+    <StudyTable studies={studies} caption="Table 1. Studies so far." />
   </Section>
 
   <Section n={3} title="Latest notes">
@@ -51,8 +51,8 @@ const notes = (await getNotes()).slice(0, 5);
 
   <Section n={4} title="How to contribute">
     <p>
-      You can reproduce a result, review a note, send code or propose a study. Start with the
-      <a href="/contribute/">contribution guide</a>, or go straight to
+      Reproduce a result, review a note, send code or propose a study. The
+      <a href="/contribute/">contribute page</a> explains each one. Our code is at
       <a href={github}>github.com/fivebirds</a>.
     </p>
   </Section>
@@ -60,8 +60,7 @@ const notes = (await getNotes()).slice(0, 5);
   <aside class="footnotes" aria-label="Footnotes">
     <ol>
       <li id="fn-1">
-        Code is released under Apache 2.0, datasets under CC0 and notes under CC BY 4.0. See
-        <a href="/about/#licences">licences</a>.
+        Code under Apache 2.0, datasets under CC0, notes under CC BY 4.0.
         <a href="#ref-1" aria-label="Back to reference 1">↩</a>
       </li>
     </ol>

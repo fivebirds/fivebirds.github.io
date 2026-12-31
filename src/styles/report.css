@@ -400,17 +400,9 @@ sup {
 }
 
 footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
   padding-top: 0.8rem;
   border-top: 1px solid var(--ink);
   font-size: 0.92rem;
-}
-footer p {
-  margin: 0;
-  max-width: 30rem;
 }
 
 /* Narrow screens: each table row becomes a short entry, so nothing scrolls. */
