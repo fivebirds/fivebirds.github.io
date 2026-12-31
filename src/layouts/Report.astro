@@ -5,8 +5,10 @@ import { github, siteDate } from '../lib/site';
 interface Props {
   title: string;
   description: string;
-  /** Report number for the cover, for example FB-001. Notes have none. */
+  /** Report number for the cover, for example FB-001. Only studies have one. */
   report?: string;
+  /** Marks the page as a research note on the cover. */
+  note?: boolean;
   date?: string;
   home?: boolean;
   type?: 'website' | 'article';
@@ -16,7 +18,8 @@ interface Props {
 const {
   title,
   description,
-  report = 'FB-000',
+  report,
+  note = false,
   date = siteDate,
   home = false,
   type = 'website',
@@ -78,7 +81,8 @@ const Name = home ? 'h1' : 'p';
         <div class="cover-top">
           <Name class="lab">{home ? 'Five Birds' : <a href="/">Five Birds</a>}</Name>
           <p class="imprint">
-            {report ? <span>Report no. <span class="mono">{report}</span></span> : <span>Research note</span>}
+            {report && <span>Report no. <span class="mono">{report}</span></span>}
+            {note && <span>Research note</span>}
             <time class="mono" datetime={date}>{date}</time>
           </p>
         </div>
