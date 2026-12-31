@@ -38,16 +38,19 @@ const notes = (await getNotes()).slice(0, 5);
       return (
         <Fragment>
           <h3>{name}</h3>
-          <p>{about}</p>
           <p><em>Topics:</em> {topics.join('; ')}.</p>
-          {own.length > 0 && (
-            <p>
-              <em>{own.length === 1 ? 'Study:' : 'Studies:'}</em>{' '}
-              {own.map(({ id, data }, i) => (
-                <Fragment>{i > 0 && ', '}<a class="mono" href={`/studies/${id}/`} aria-label={`${id}, ${data.title}`}>{id}</a> ({data.status.toLowerCase()})</Fragment>
-              ))}
-            </p>
-          )}
+          <details>
+            <summary>About {name}</summary>
+            <p>{about}</p>
+            {own.length > 0 && (
+              <p>
+                <em>{own.length === 1 ? 'Study:' : 'Studies:'}</em>{' '}
+                {own.map(({ id, data }, i) => (
+                  <Fragment>{i > 0 && ', '}<a class="mono" href={`/studies/${id}/`} aria-label={`${id}, ${data.title}`}>{id}</a> ({data.status.toLowerCase()})</Fragment>
+                ))}
+              </p>
+            )}
+          </details>
         </Fragment>
       );
     })}
