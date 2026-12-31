@@ -1,0 +1,45 @@
+name: Propose a study
+description: Suggest a question for the lab to study.
+title: "Study proposal: "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: One question that a study could answer.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Research area
+      options:
+        - Reliable AI
+        - Efficient AI
+        - Accessible AI
+    validations:
+      required: true
+  - type: input
+    id: outcome
+    attributes:
+      label: Complete this sentence
+      description: If this works, ___ will be able to ___.
+      placeholder: If this works, ... will be able to ...
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: How could it be tested?
+      description: A rough method is enough. Mention any hardware, data or money it needs.
+  - type: textarea
+    id: prior-work
+    attributes:
+      label: What is already known?
+      description: Links to papers, code or issues that you have found.
+  - type: checkboxes
+    id: involvement
+    attributes:
+      label: Your part
+      options:
+        - label: I would like to work on this study.

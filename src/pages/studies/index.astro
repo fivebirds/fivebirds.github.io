@@ -1,0 +1,24 @@
+---
+import Report from '../../layouts/Report.astro';
+import StudyTable from '../../components/StudyTable.astro';
+import { getStudies } from '../../lib/content';
+import { statuses } from '../../lib/vocab';
+
+const studies = await getStudies();
+---
+
+<Report
+  title="Studies"
+  description="Every Five Birds study, with its number, title, research area, status and date."
+>
+  <h1>Studies</h1>
+  <p>
+    Every study the lab has taken on or is considering. A study is listed as
+    {statuses.slice(0, -1).join(', ')} or {statuses.at(-1)}, and it keeps its number throughout.
+  </p>
+  <StudyTable
+    studies={studies}
+    caption="Table 1. Register of studies. The date is the day the entry last changed status."
+  />
+  <p>Have a question worth studying? <a href="/contribute/#propose-a-study">Propose a study</a>.</p>
+</Report>

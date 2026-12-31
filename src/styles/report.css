@@ -1,0 +1,477 @@
+@font-face {
+  font-family: 'STIX Two Text';
+  src: url('/fonts/stix-two-text-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'STIX Two Text';
+  src: url('/fonts/stix-two-text-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'STIX Two Text';
+  src: url('/fonts/stix-two-text-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/courier-prime-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #1b1d21;
+  --quiet: #575b63;
+  --rule: #b9bcc2;
+  --accent: #1f3fa8; /* links and status only */
+  --serif: 'STIX Two Text', 'Times New Roman', Times, serif;
+  --mono: 'Courier Prime', 'Courier New', Courier, monospace;
+  --measure: 27.8rem; /* about 68 characters of body text */
+  --margin: 0rem; /* hanging column for section numbers */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15171b;
+    --ink: #e4e5e7;
+    --quiet: #a3a7af;
+    --rule: #4a4e57;
+    --accent: #a3b8ff;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.page {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.1rem 3rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--paper);
+}
+.skip:focus {
+  top: 0.5rem;
+  z-index: 1;
+}
+
+.mono,
+code,
+pre {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+time {
+  white-space: nowrap;
+}
+.status {
+  color: var(--accent);
+}
+
+/* Report cover */
+.cover {
+  border-top: 4px solid var(--ink);
+}
+.cover::before {
+  content: '';
+  display: block;
+  margin-top: 3px;
+  border-top: 1px solid var(--ink);
+}
+.cover p,
+.cover h1 {
+  margin: 0;
+}
+.cover-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.4rem 2rem;
+  padding: 0.9rem 0 0.8rem;
+}
+.lab {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.lab a {
+  color: inherit;
+  text-decoration: none;
+}
+.lab a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.cover-home .cover-top {
+  padding: 2.2rem 0 1.4rem;
+}
+.cover-home .lab {
+  font-size: clamp(2.9rem, 11vw, 4.6rem);
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+.imprint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+}
+.cover-home .imprint {
+  flex-direction: column;
+}
+nav ul,
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.5rem, 3vw, 1.3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+nav li,
+footer li {
+  margin: 0;
+}
+nav {
+  border-block: 1px solid var(--rule);
+}
+nav a {
+  display: block;
+  padding: 0.45rem 0;
+}
+nav [aria-current] {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Body of the report */
+main {
+  padding: 2rem 0 3.5rem var(--margin);
+}
+main > *,
+section > * {
+  max-width: var(--measure);
+}
+main > section,
+main > table,
+section > table {
+  max-width: none;
+}
+main h1 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.75rem, 5.5vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 2.8rem 0 0.7rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+h3 {
+  margin: 1.8rem 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.num,
+main > h2::before {
+  margin-right: 0.6em;
+}
+/* Headings written in a note's Markdown are numbered here. */
+main {
+  counter-reset: section;
+}
+main > h2::before {
+  counter-increment: section;
+  content: counter(section);
+}
+p,
+ul,
+ol,
+dl,
+pre,
+blockquote {
+  margin: 0 0 1rem;
+}
+ul,
+ol {
+  padding-left: 1.4rem;
+}
+li {
+  margin-bottom: 0.35rem;
+}
+strong,
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0 0 0.8rem;
+}
+blockquote {
+  padding-left: 1.4rem;
+  font-style: italic;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+code {
+  font-size: 0.95em;
+}
+pre {
+  padding: 0.8rem 0;
+  border-block: 1px solid var(--rule);
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+main > .statement,
+main > figure {
+  max-width: 34rem;
+}
+.statement {
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+.empty,
+.facts dt {
+  color: var(--quiet);
+}
+
+figure {
+  margin: 1.8rem 0;
+}
+figure svg {
+  display: block;
+  width: 100%;
+}
+.ink {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.eye {
+  fill: currentColor;
+  stroke: none;
+}
+figcaption,
+caption {
+  margin-top: 0.6rem;
+  color: var(--quiet);
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+/* Study number, area, status and date under a study title */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.6rem;
+  padding: 0.6rem 0;
+  border-block: 1px solid var(--rule);
+}
+.facts div {
+  display: flex;
+  gap: 0.45rem;
+}
+.facts dt {
+  font-weight: 400;
+}
+.facts dd {
+  margin: 0;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+  border-collapse: collapse;
+  border-block: 1px solid var(--ink);
+}
+caption {
+  margin: 0;
+  padding-bottom: 0.5rem;
+}
+th,
+td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: baseline;
+}
+th {
+  font-weight: 600;
+}
+.studies td:not(.title),
+.studies th {
+  white-space: nowrap;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+/* Notes list */
+.notes {
+  padding: 0;
+  list-style: none;
+}
+.notes li {
+  margin-bottom: 1rem;
+}
+.notes p {
+  margin: 0;
+}
+
+/* Footnotes */
+sup {
+  line-height: 0;
+}
+.footnotes {
+  max-width: var(--measure);
+  margin-top: 3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+}
+.footnotes ol {
+  padding-left: 1.2rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.92rem;
+}
+footer p {
+  margin: 0;
+  max-width: 30rem;
+}
+
+/* Narrow screens: each table row becomes a short entry, so nothing scrolls. */
+@media (max-width: 43rem) {
+  .studies,
+  .studies tbody,
+  .studies caption {
+    display: block;
+  }
+  .studies {
+    border-top: 0;
+  }
+  .studies thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .studies tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .studies td {
+    padding: 0;
+    border: 0;
+  }
+  .studies .title {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
+/* Wide screens: section numbers hang in the margin. */
+@media (min-width: 60rem) {
+  :root {
+    --margin: 5rem;
+  }
+  .page {
+    padding-top: 2rem;
+  }
+  h2 {
+    position: relative;
+  }
+  .num,
+  main > h2::before {
+    position: absolute;
+    left: calc(-1 * var(--margin));
+  }
+  .notes li {
+    display: flex;
+    gap: 1.5rem;
+  }
+}
+
+@media print {
+  nav,
+  .skip {
+    display: none;
+  }
+}

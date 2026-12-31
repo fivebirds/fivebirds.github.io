@@ -1,0 +1,69 @@
+---
+import Report from '../layouts/Report.astro';
+import Section from '../components/Section.astro';
+import FiveBirds from '../components/FiveBirds.astro';
+import StudyTable from '../components/StudyTable.astro';
+import NoteList from '../components/NoteList.astro';
+import { getNotes, getStudies } from '../lib/content';
+import { github } from '../lib/site';
+import { areas } from '../lib/vocab';
+
+const studies = await getStudies();
+const notes = (await getNotes()).slice(0, 5);
+---
+
+<Report
+  home
+  title="Five Birds, an independent research lab"
+  description="Five Birds is an independent research lab and open collective. We study deep-tech AI that serves society, and share our notes, code and data openly."
+>
+  <p class="statement">
+    Five Birds is an independent research lab and open collective. We study deep-tech AI that serves
+    society, and share our notes, code and data openly.<sup><a
+      href="#fn-1" id="ref-1" aria-label="Footnote 1">1</a></sup>
+  </p>
+  <p>Founded and run by Marimuthu Kaliraj. Contributors welcome.</p>
+
+  <figure>
+    <FiveBirds />
+    <figcaption>Figure 1. Five birds.</figcaption>
+  </figure>
+
+  <Section n={1} title="Research areas">
+    <dl>
+      {areas.map(({ name, topics }) => (
+        <Fragment>
+          <dt>{name}</dt>
+          <dd>{topics.charAt(0).toUpperCase() + topics.slice(1)}.</dd>
+        </Fragment>
+      ))}
+    </dl>
+  </Section>
+
+  <Section n={2} title="Studies">
+    <StudyTable studies={studies} caption="Table 1. All studies and their status." />
+  </Section>
+
+  <Section n={3} title="Latest notes">
+    <NoteList notes={notes} />
+    {notes.length > 0 && <p><a href="/notes/">All notes</a></p>}
+  </Section>
+
+  <Section n={4} title="How to contribute">
+    <p>
+      You can reproduce a result, review a note, send code or propose a study. Start with the
+      <a href="/contribute/">contribution guide</a>, or go straight to
+      <a href={github}>github.com/fivebirds</a>.
+    </p>
+  </Section>
+
+  <aside class="footnotes" aria-label="Footnotes">
+    <ol>
+      <li id="fn-1">
+        Code is released under Apache 2.0, datasets under CC0 and notes under CC BY 4.0. See
+        <a href="/about/#licences">licences</a>.
+        <a href="#ref-1" aria-label="Back to reference 1">↩</a>
+      </li>
+    </ol>
+  </aside>
+</Report>

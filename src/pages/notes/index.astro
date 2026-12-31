@@ -1,0 +1,16 @@
+---
+import Report from '../../layouts/Report.astro';
+import NoteList from '../../components/NoteList.astro';
+import { getNotes } from '../../lib/content';
+
+const notes = await getNotes();
+---
+
+<Report
+  title="Notes"
+  description="Short research notes from Five Birds, free to reuse under CC BY 4.0. Follow them by RSS."
+>
+  <h1>Notes</h1>
+  <p>Short research notes. New ones appear in the <a href="/rss.xml">RSS feed</a>.</p>
+  <NoteList notes={notes} />
+</Report>

@@ -1,0 +1,33 @@
+---
+// Three birds perched on a line, one landing, one in flight.
+---
+
+<svg viewBox="0 0 640 170" role="img" aria-label="Line drawing of five birds: three perched on a line, one landing beside them and one in flight">
+  <defs>
+    <g id="perched">
+      <path d="M33-39 23-43C20-52 7-52 4-43 1-34-12-30-22-20L-46-5-41-2-21-9C-9-4 8-5 15-15 20-22 22-29 22-36Z" />
+      <path d="M1-31C5-18-8-12-27-14" />
+      <path d="M-3-7-1 0M5-8 7 0" />
+      <circle cx="15" cy="-43" r="1.4" class="eye" />
+    </g>
+  </defs>
+  <g class="ink">
+    <path d="M8 140C200 147 440 147 632 140" />
+    <use href="#perched" transform="translate(112 143.3)" />
+    <use href="#perched" transform="translate(206 145) scale(-.86 .86)" />
+    <use href="#perched" transform="translate(322 145.4) scale(1.08)" />
+    <g transform="translate(446 145)">
+      <path d="M-34-40-24-43C-20-51-8-50-6-41-3-34 8-30 18-22L40-8 35-4 16-12C4-7-10-9-16-18-20-24-23-30-23-36Z" />
+      <path d="M-2-35C0-56 10-74 30-86 33-66 28-44 16-24" />
+      <path d="M-7-44C-10-62-6-78 6-92 12-82 14-76 14-71" />
+      <path d="M-4-9-8 0M4-10 1 0" />
+      <circle cx="-16" cy="-43" r="1.4" class="eye" />
+    </g>
+    <g transform="translate(556 62)">
+      <path d="M-40 4-30 0C-26-7-15-7-10-1 4 0 18 4 42 2L37 9C18 16-6 17-20 10-25 8-28 6-29 5Z" />
+      <path d="M-8-1C-4-20 8-36 30-46 32-28 26-10 14 2" />
+      <path d="M-14-5C-20-22-18-36-10-50-2-42 2-32 3-25" />
+      <circle cx="-22" cy="0" r="1.4" class="eye" />
+    </g>
+  </g>
+</svg>
