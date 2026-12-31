@@ -17,6 +17,8 @@ body:
         - Reliable AI
         - Efficient AI
         - Accessible AI
+        - AI welfare
+        - AI for social good
     validations:
       required: true
   - type: input

@@ -364,6 +364,21 @@ td:last-child {
   padding-right: 0;
 }
 
+/* Expandable explanations */
+summary {
+  width: fit-content;
+  padding: 0.2rem 0;
+  cursor: pointer;
+}
+summary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+details[open] > summary {
+  margin-bottom: 0.4rem;
+}
+
 /* Notes list */
 .notes {
   padding: 0;
