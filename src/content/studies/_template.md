@@ -1,7 +1,7 @@
 ---
 # Copy this file to the next free number, for example 003.md.
 title: Your study title
-area: Reliable AI # Reliable AI | Efficient AI | Accessible AI
+area: Reliable AI # Reliable AI | Efficient AI | Accessible AI | AI welfare | AI for social good
 status: Proposed # Proposed | Planned | Running | Published | Stopped
 date: 2000-01-01 # the day the study last changed status
 question: The one question this study answers.

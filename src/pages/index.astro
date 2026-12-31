@@ -29,14 +29,28 @@ const notes = (await getNotes()).slice(0, 5);
   </figure>
 
   <Section n={1} title="Research areas">
-    <dl>
-      {areas.map(({ name, about }) => (
+    <p>
+      The topics are where we would like to work. They are not a list of finished research, and
+      related questions are welcome.
+    </p>
+    {areas.map(({ name, about, topics }) => {
+      const own = studies.filter(({ data }) => data.area === name);
+      return (
         <Fragment>
-          <dt>{name}</dt>
-          <dd>{about}</dd>
+          <h3>{name}</h3>
+          <p>{about}</p>
+          <p><em>Topics:</em> {topics.join('; ')}.</p>
+          {own.length > 0 && (
+            <p>
+              <em>{own.length === 1 ? 'Study:' : 'Studies:'}</em>{' '}
+              {own.map(({ id, data }, i) => (
+                <Fragment>{i > 0 && ', '}<a class="mono" href={`/studies/${id}/`} aria-label={`${id}, ${data.title}`}>{id}</a> ({data.status.toLowerCase()})</Fragment>
+              ))}
+            </p>
+          )}
         </Fragment>
-      ))}
-    </dl>
+      );
+    })}
   </Section>
 
   <Section n={2} title="Studies">
