@@ -1,0 +1,13 @@
+---
+interface Props {
+  n: number;
+  title: string;
+  id?: string;
+}
+const { n, title, id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-') } = Astro.props;
+---
+
+<section aria-labelledby={id}>
+  <h2 id={id}><span class="num">{n}</span> {title}</h2>
+  <slot />
+</section>

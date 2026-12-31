@@ -1,0 +1,35 @@
+---
+import { isoDate, type Study } from '../lib/content';
+
+interface Props {
+  studies: Study[];
+  caption: string;
+}
+const { studies, caption } = Astro.props;
+// Explicit roles keep the table readable to screen readers when narrow
+// screens restack the rows with CSS.
+---
+
+<table class="studies" role="table">
+  <caption>{caption}</caption>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col">No.</th>
+      <th role="columnheader" scope="col">Title</th>
+      <th role="columnheader" scope="col">Area</th>
+      <th role="columnheader" scope="col">Status</th>
+      <th role="columnheader" scope="col">Date</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    {studies.map(({ id, data }) => (
+      <tr role="row">
+        <td role="cell" class="mono">{id}</td>
+        <td role="cell" class="title"><a href={`/studies/${id}/`}>{data.title}</a></td>
+        <td role="cell">{data.area}</td>
+        <td role="cell" class="status">{data.status}</td>
+        <td role="cell"><time class="mono" datetime={isoDate(data.date)}>{isoDate(data.date)}</time></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

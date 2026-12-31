@@ -1,58 +1,76 @@
-# fivebirds.github.io
+# fivebirds.org
 
-Source for the [fivebirds.org](https://fivebirds.org) landing page.
+The website of [Five Birds](https://fivebirds.org), an independent research lab and open collective.
+It is a static [Astro](https://astro.build) site. Studies and notes are Markdown files, and pages
+ship no JavaScript.
 
-## About
+## Run it locally
 
-**Five Birds** is an open source AI innovation collective — five independent projects, each named after a sacred bird, each solving a different breakthrough problem for humanity. No corporation owns this. No single server hosts this. The flock cannot be killed.
-
-Licensed under Apache 2.0.
-
-## Projects
-
-| Bird | Status | Focus |
-|---|---|---|
-| [Ibis](https://ibis.fivebirds.org) | Active | Human values & AI symbiosis — preserving human wisdom, building Good AI |
-| ??? | Watching | Classified |
-| ??? | Watching | Classified |
-| ??? | Watching | Classified |
-| ??? | Watching | Classified |
-
-### Ibis
-
-The first bird. Ibis tackles the absence of a decentralized, cryptographically protected repository of human values — the knowledge foundation needed for a Good AI.
-
-> *"Adversarial AI is optimized for goals — not for people. It manipulates, erases culture, rewrites history."*
-
-Ibis builds a dual pipeline: one to collect and preserve human wisdom at scale, one to train AI that is grown from relationships and culture rather than engineered toward goals.
-
-→ [ibis.fivebirds.org](https://ibis.fivebirds.org)
-
-## Stack
-
-- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
-- [Vite](https://vite.dev)
-- [Tailwind CSS v4](https://tailwindcss.com)
-
-## Development
+You need Node.js 22.23.4 or newer.
 
 ```bash
-cd app
 npm install
 npm run dev
 ```
 
-| Command | Description |
+Open <http://localhost:4321>. Before you send a change, run the full check:
+
+```bash
+npm run build     # types, content fields, build, internal links
+npm run preview   # serve the built site
+```
+
+## Add a study
+
+1. Copy `src/content/studies/_template.md` to the next free number, such as `003.md`. The file name
+   is the study number.
+2. Fill in the fields at the top. `area` and `status` accept only the values listed in the template.
+3. Write under the headings. A heading with nothing under it is hidden on the site.
+4. Put figures in `public/figures/` and add them with a caption:
+
+   ```html
+   <figure>
+     <img src="/figures/003-latency.svg" alt="What the figure shows" width="600" height="300">
+     <figcaption>Figure 1. What the reader should notice.</figcaption>
+   </figure>
+   ```
+
+Update `date` whenever `status` changes. The build stops if a field is missing, misspelt or invalid.
+Some fields become required as a study moves on:
+
+| Status | Also required |
 |---|---|
-| `npm run dev` | Start local dev server |
-| `npm run build` | Type-check and build for production |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Lint with ESLint |
+| Running | `outcome` |
+| Published | `outcome`, `contributors`, `links`, and text under Method, Results, Limitations and AI tools used |
 
-## Deployment
+## Add a note
 
-Pushes to `main` that touch files under `app/` automatically build and deploy to GitHub Pages via the [landing-page-deploy](.github/workflows/landing-page-deploy.yml) workflow.
+1. Copy `src/content/notes/_template.md` to a short name, such as `gpu-abort-basics.md`. The file
+   name becomes the address.
+2. Fill in the fields and write the note. Footnotes use `[^1]`.
+3. Remove the `draft: true` line to publish. The note then appears on the site and in the RSS feed.
 
-Manual deploys can be triggered from the **Actions** tab using the `workflow_dispatch` trigger.
+## Deploy
 
-> **Note:** The GitHub Pages source must be set to **GitHub Actions** in repository settings (Settings → Pages → Source).
+Every push to `main` builds the site and publishes it to GitHub Pages through
+`.github/workflows/deploy.yml`. Pull requests are built and checked but not published.
+
+In the repository settings, **Pages > Source** must be **GitHub Actions** and **Custom domain** must
+be `fivebirds.org`. `public/CNAME` records the same domain.
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `src/content/` | Studies and notes |
+| `src/content.config.ts` | Field rules for studies and notes |
+| `src/lib/vocab.ts` | Research areas, statuses and study headings |
+| `src/pages/` | One file per page |
+| `src/styles/report.css` | All styles |
+
+## Licences
+
+- Code: [Apache 2.0](LICENSE)
+- Datasets: [CC0 1.0](LICENSES/CC0-1.0.txt)
+- Notes and studies, in `src/content/`: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+- Fonts, in `public/fonts/`: SIL Open Font License 1.1, with a copy beside the fonts

@@ -1,0 +1,107 @@
+---
+import '../styles/report.css';
+import { github, siteDate } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Report number for the cover, for example FB-001. Only studies have one. */
+  report?: string;
+  /** Marks the page as a research note on the cover. */
+  note?: boolean;
+  date?: string;
+  home?: boolean;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  report,
+  note = false,
+  date = siteDate,
+  home = false,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = home ? title : `${title} | Five Birds`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
+const nav = [
+  ['/', 'Home'],
+  ['/studies/', 'Studies'],
+  ['/notes/', 'Notes'],
+  ['/contribute/', 'Contribute'],
+  ['/about/', 'About'],
+] as const;
+const path = Astro.url.pathname;
+const current = (href: string) =>
+  path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined;
+const Name = home ? 'h1' : 'p';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15171b" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content="Five Birds" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Five Birds, with a line drawing of five birds" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Five Birds notes" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="preload"
+      href="/fonts/stix-two-text-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <header class:list={['cover', { 'cover-home': home }]}>
+        <div class="cover-top">
+          <Name class="lab">{home ? 'Five Birds' : <a href="/">Five Birds</a>}</Name>
+          <p class="imprint">
+            {report && <span>Report no. <span class="mono">{report}</span></span>}
+            {note && <span>Research note</span>}
+            <time class="mono" datetime={date}>{date}</time>
+          </p>
+        </div>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map(([href, label]) => (
+              <li><a href={href} aria-current={current(href)}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1"><slot /></main>
+      <footer>
+        <ul>
+          <li><a href="/about/#licences">Licences</a></li>
+          <li><a href={github}>GitHub</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

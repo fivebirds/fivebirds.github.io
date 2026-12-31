@@ -1,0 +1,22 @@
+---
+import Report from '../../layouts/Report.astro';
+import StudyTable from '../../components/StudyTable.astro';
+import { getStudies } from '../../lib/content';
+
+const studies = await getStudies();
+---
+
+<Report
+  title="Studies"
+  description="Studies planned, running and finished at Five Birds, an independent research lab."
+>
+  <h1>Studies</h1>
+  <p>
+    Each study asks one question. They are numbered in the order we added them.
+  </p>
+  <StudyTable
+    studies={studies}
+    caption="Table 1. Studies so far. Dates show the last change of status."
+  />
+  <p>You can also <a href="/contribute/#propose-a-study">propose a study</a>.</p>
+</Report>

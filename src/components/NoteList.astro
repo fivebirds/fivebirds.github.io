@@ -1,0 +1,24 @@
+---
+import { isoDate, type Note } from '../lib/content';
+
+interface Props {
+  notes: Note[];
+}
+const { notes } = Astro.props;
+---
+
+{notes.length === 0 ? (
+  <p class="empty">No notes published yet.</p>
+) : (
+  <ul class="notes">
+    {notes.map(({ id, data }) => (
+      <li>
+        <time class="mono" datetime={isoDate(data.date)}>{isoDate(data.date)}</time>
+        <div>
+          <a href={`/notes/${id}/`}>{data.title}</a>
+          <p>{data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

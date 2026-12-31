@@ -1,0 +1,12 @@
+---
+interface Props {
+  people: { name: string; role?: string | undefined; url?: string | undefined }[];
+}
+const { people } = Astro.props;
+---
+
+<ul>
+  {people.map(({ name, role, url }) => (
+    <li>{url ? <a href={url}>{name}</a> : name}{role && `, ${role}`}</li>
+  ))}
+</ul>

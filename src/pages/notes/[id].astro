@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Report from '../../layouts/Report.astro';
+import { getNotes, isoDate, type Note } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+interface Props {
+  note: Note;
+}
+const { note } = Astro.props;
+const { data } = note;
+const { Content } = await render(note);
+---
+
+<Report
+  title={data.title}
+  description={data.description}
+  note
+  date={isoDate(data.date)}
+  type="article"
+>
+  <h1>{data.title}</h1>
+  <dl class="facts">
+    <div><dt>By</dt><dd>{data.authors.map(({ name }) => name).join(', ')}</dd></div>
+    {data.study && (
+      <div>
+        <dt>Study</dt>
+        <dd class="mono"><a href={`/studies/${data.study}/`}>{data.study}</a></dd>
+      </div>
+    )}
+  </dl>
+  <Content />
+</Report>

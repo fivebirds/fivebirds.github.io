@@ -1,0 +1,54 @@
+---
+import Report from '../layouts/Report.astro';
+import Section from '../components/Section.astro';
+import { getNotes, getStudies } from '../lib/content';
+import { github, newIssue, repo } from '../lib/site';
+
+const hasResults = (await getStudies()).some(({ data }) => data.status === 'Published');
+const hasNotes = (await getNotes()).length > 0;
+---
+
+<Report
+  title="Contribute"
+  description="How to reproduce a result, review a note, send code or propose a study at Five Birds."
+>
+  <h1>Contribute</h1>
+  <p>
+    Our work is on GitHub at <a href={github}>github.com/fivebirds</a>. You will need an account
+    there to open an issue or a pull request.
+  </p>
+
+  <Section n={1} title="Reproduce a result">
+    <p>
+      Take a published study, run its code on its data and
+      <a href={newIssue('report-a-reproduction.yml')}>tell us what you got</a>. If your numbers
+      differ from ours, we want to know.
+    </p>
+    {!hasResults && <p class="empty">No results published yet.</p>}
+  </Section>
+
+  <Section n={2} title="Review a note">
+    <p>
+      Check the reasoning, the numbers and the sources. If something looks wrong,
+      <a href={`${repo}/issues`}>open an issue</a> that quotes the passage, or send the correction as
+      a pull request.
+    </p>
+    {!hasNotes && <p class="empty">No notes published yet.</p>}
+  </Section>
+
+  <Section n={3} title="Send code">
+    <p>
+      Small fixes can go straight to a pull request. For anything bigger, open an issue first so we
+      can talk it through before you spend time on it. Code is accepted under Apache 2.0.
+    </p>
+  </Section>
+
+  <Section n={4} title="Propose a study">
+    <p>
+      <a href={newIssue('propose-a-study.yml')}>Send us one question</a> you think we should study,
+      and finish this sentence:
+    </p>
+    <blockquote><p>If this works, ___ will be able to ___.</p></blockquote>
+    <p>We run one main study at a time, so even a good proposal may have to wait.</p>
+  </Section>
+</Report>

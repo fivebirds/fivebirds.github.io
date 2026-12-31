@@ -1,0 +1,48 @@
+name: Report a reproduction
+description: Tell us what happened when you ran a published study again.
+title: "Reproduction of study "
+body:
+  - type: input
+    id: study
+    attributes:
+      label: Study number
+      placeholder: "001"
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Did the result match?
+      options:
+        - It matched
+        - It partly matched
+        - It did not match
+        - I could not run it
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you found
+      description: Your numbers next to the published ones, and anything that surprised you.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Hardware, operating system, software versions, and the commit or dataset version you used.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What you changed
+      description: Any difference from the published method. Write "nothing" if there was none.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, code or data
+      description: Links or pasted output. Remove passwords, keys and personal data first.
